@@ -6,7 +6,7 @@ const cors = require('cors');
 const jwt = require('jsonwebtoken');
 const rateLimit = require('express-rate-limit');
 
-const { PORT = 5000, MONGODB_URI, CLIENT_URL = 'http://localhost:3000', JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
+const { PORT = 5000, MONGODB_URI, CLIENT_URL = 'https://wanderline-travels.vercel.app/', JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
 if (!MONGODB_URI || !JWT_SECRET || !ADMIN_EMAIL || !ADMIN_PASSWORD) {
   console.error('Missing environment variables. Copy .env.example to .env and fill it in.');
   process.exit(1);
