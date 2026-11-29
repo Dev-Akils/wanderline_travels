@@ -17,7 +17,7 @@ export default function EnquiryButton({ children, className = 'btn fill' }) {
   const onSubmit = async (e) => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget));
-    console.log("Dataaaaaaaaaaaaaaaaaaaa"+JSON.stringify(data))
+    console.log("Dataaaaaaaaaaaaaaaaaaaa" + JSON.stringify(data))
     setBusy(true); setError('');
     try {
       await api('/enquiries', { method: 'POST', body: data });
@@ -38,7 +38,10 @@ export default function EnquiryButton({ children, className = 'btn fill' }) {
             <div className="done">
               <span className="small">Enquiry received</span>
               <h2 id={titleId}>Thank you, {sent}.</h2>
-              <p className="small1">We will get back to you within a day with a proposal.</p>
+              <div style={{ textAlign: "center" }}>
+                <p>We will get back to you within a day with a proposal.</p>
+              </div>
+
               <button type="button" className="btn fill" onClick={close}>Close</button>
             </div>
           ) : (
@@ -49,7 +52,7 @@ export default function EnquiryButton({ children, className = 'btn fill' }) {
                 <label>Full name<input name="name" required autoComplete="name" /></label>
                 <label>Phone<input name="phone" type="tel" required autoComplete="tel" /></label>
                 <label className="full">Email<input name="email" type="email" autoComplete="email" /></label>
-                <label className="full">Language<input name="language" type="language"  /></label>
+                <label className="full">Language<input name="language" type="language" /></label>
                 <label>Destination
                   <select name="destination">{PLACES.map((p) => <option key={p}>{p}</option>)}</select>
                 </label>
