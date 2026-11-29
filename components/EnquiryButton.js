@@ -38,7 +38,7 @@ export default function EnquiryButton({ children, className = 'btn fill' }) {
             <div className="done">
               <span className="small">Enquiry received</span>
               <h2 id={titleId}>Thank you, {sent}.</h2>
-              <p>We will get back to you within a day with a proposal.</p>
+              <p className="small1">We will get back to you within a day with a proposal.</p>
               <button type="button" className="btn fill" onClick={close}>Close</button>
             </div>
           ) : (
