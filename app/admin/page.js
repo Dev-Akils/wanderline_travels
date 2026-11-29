@@ -13,10 +13,10 @@ export default function Admin() {
   const [err, setErr] = useState('');
 
   const [fromDate, setFromDate] = useState('');
-const [toDate, setToDate] = useState('');
+  const [toDate, setToDate] = useState('');
 
-const [currentPage, setCurrentPage] = useState(1);
-const rowsPerPage = 5;
+  const [currentPage, setCurrentPage] = useState(1);
+  const rowsPerPage = 5;
 
 
 
@@ -27,7 +27,7 @@ const rowsPerPage = 5;
 
   const load = useCallback(async () => {
     if (!token) return;
-    try { setErr(''); setRows(await api('/api/enquiries', { token })); } catch (e) { guard(e); }
+    try { setErr(''); setRows(await api('/enquiries', { token })); } catch (e) { guard(e); }
   }, [token]);
   useEffect(() => { load(); }, [load]);
 
@@ -35,16 +35,16 @@ const rowsPerPage = 5;
     e.preventDefault(); setErr('');
     const f = Object.fromEntries(new FormData(e.currentTarget));
     try {
-      const { token } = await api('/api/admin/login', { method: 'POST', body: f });
+      const { token } = await api('/admin/login', { method: 'POST', body: f });
       sessionStorage.setItem('admin_token', token); setToken(token);
     } catch (e) { setErr(e.message); }
   };
   const setStatus = async (id, status) => {
-    try { const u = await api(`/api/enquiries/${id}`, { token, method: 'PATCH', body: { status } }); setRows((r) => r.map((x) => (x._id === id ? u : x))); } catch (e) { guard(e); }
+    try { const u = await api(`/enquiries/${id}`, { token, method: 'PATCH', body: { status } }); setRows((r) => r.map((x) => (x._id === id ? u : x))); } catch (e) { guard(e); }
   };
   const remove = async (id) => {
     if (!confirm('Delete this enquiry?')) return;
-    try { await api(`/api/enquiries/${id}`, { token, method: 'DELETE' }); setRows((r) => r.filter((x) => x._id !== id)); } catch (e) { guard(e); }
+    try { await api(`/enquiries/${id}`, { token, method: 'DELETE' }); setRows((r) => r.filter((x) => x._id !== id)); } catch (e) { guard(e); }
   };
 
   if (!ready) return null;
@@ -67,34 +67,34 @@ const rowsPerPage = 5;
   // const shown = tab === 'all' ? rows : rows.filter((r) => r.status === tab);
 
   const shown = rows.filter((r) => {
-  // 1. Status filter
-  const matchesStatus =
-    tab === 'all' || r.status === tab;
+    // 1. Status filter
+    const matchesStatus =
+      tab === 'all' || r.status === tab;
 
-  // 2. Date filter
-  const enquiryDate = new Date(r.createdAt);
+    // 2. Date filter
+    const enquiryDate = new Date(r.createdAt);
 
-  const matchesFromDate =
-    !fromDate ||
-    enquiryDate >= new Date(`${fromDate}T00:00:00`);
+    const matchesFromDate =
+      !fromDate ||
+      enquiryDate >= new Date(`${fromDate}T00:00:00`);
 
-  const matchesToDate =
-    !toDate ||
-    enquiryDate <= new Date(`${toDate}T23:59:59.999`);
+    const matchesToDate =
+      !toDate ||
+      enquiryDate <= new Date(`${toDate}T23:59:59.999`);
 
-  return matchesStatus && matchesFromDate && matchesToDate;
-});
+    return matchesStatus && matchesFromDate && matchesToDate;
+  });
 
 
 
-// pagination
+  // pagination
 
-const totalPages = Math.ceil(shown.length / rowsPerPage);
+  const totalPages = Math.ceil(shown.length / rowsPerPage);
 
-const paginatedData = shown.slice(
-  (currentPage - 1) * rowsPerPage,
-  currentPage * rowsPerPage
-);
+  const paginatedData = shown.slice(
+    (currentPage - 1) * rowsPerPage,
+    currentPage * rowsPerPage
+  );
   return (
     <main className="adm">
       <div className="adm-top">
@@ -173,97 +173,97 @@ const paginatedData = shown.slice(
           </tbody> */}
 
           <tbody>
-  {paginatedData.map((r) => (
-    <tr key={r._id}>
-      <td>{fmt(r.createdAt)}</td>
-      <td><strong>{r.name}</strong></td>
-      <td>
-        <a href={`tel:${r.phone}`}>{r.phone}</a>
-        {r.email && (
-          <>
-            <br />
-            <a href={`mailto:${r.email}`}>{r.email}</a>
-          </>
-        )}
-      </td>
-      <td><strong>{r.language}</strong></td>
-      <td>
-        {r.destination || '-'}
-        <br />
-        <span className="muted">
-          {r.travelDate
-            ? new Date(r.travelDate).toLocaleDateString('en-IN')
-            : 'Date open'}
-          {' · '}
-          {r.travellers} traveller{r.travellers > 1 ? 's' : ''}
-        </span>
-      </td>
-      <td className="msg">{r.message || '-'}</td>
-      <td>
-        <select
-          value={r.status}
-          onChange={(e) => setStatus(r._id, e.target.value)}
-          aria-label={`Status for ${r.name}`}
-        >
-          {STATUSES.map((s) => (
-            <option key={s}>{s}</option>
-          ))}
-        </select>
-      </td>
-      <td>
-        <button
-          className="del"
-          onClick={() => remove(r._id)}
-          aria-label={`Delete ${r.name}`}
-        >
-          Delete
-        </button>
-      </td>
-    </tr>
-  ))}
+            {paginatedData.map((r) => (
+              <tr key={r._id}>
+                <td>{fmt(r.createdAt)}</td>
+                <td><strong>{r.name}</strong></td>
+                <td>
+                  <a href={`tel:${r.phone}`}>{r.phone}</a>
+                  {r.email && (
+                    <>
+                      <br />
+                      <a href={`mailto:${r.email}`}>{r.email}</a>
+                    </>
+                  )}
+                </td>
+                <td><strong>{r.language}</strong></td>
+                <td>
+                  {r.destination || '-'}
+                  <br />
+                  <span className="muted">
+                    {r.travelDate
+                      ? new Date(r.travelDate).toLocaleDateString('en-IN')
+                      : 'Date open'}
+                    {' · '}
+                    {r.travellers} traveller{r.travellers > 1 ? 's' : ''}
+                  </span>
+                </td>
+                <td className="msg">{r.message || '-'}</td>
+                <td>
+                  <select
+                    value={r.status}
+                    onChange={(e) => setStatus(r._id, e.target.value)}
+                    aria-label={`Status for ${r.name}`}
+                  >
+                    {STATUSES.map((s) => (
+                      <option key={s}>{s}</option>
+                    ))}
+                  </select>
+                </td>
+                <td>
+                  <button
+                    className="del"
+                    onClick={() => remove(r._id)}
+                    aria-label={`Delete ${r.name}`}
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            ))}
 
-  {!paginatedData.length && (
-    <tr>
-      <td colSpan={8} className="muted">
-        No enquiries here yet.
-      </td>
-    </tr>
-  )}
-</tbody>
+            {!paginatedData.length && (
+              <tr>
+                <td colSpan={8} className="muted">
+                  No enquiries here yet.
+                </td>
+              </tr>
+            )}
+          </tbody>
         </table>
       </div>
 
       {shown.length > 0 && (
-  <div className="pagination">
-    <span>
-      Showing {Math.min((currentPage - 1) * rowsPerPage + 1, shown.length)}
-      {' - '}
-      {Math.min(currentPage * rowsPerPage, shown.length)}
-      {' of '}
-      {shown.length} enquiries
-    </span>
+        <div className="pagination">
+          <span>
+            Showing {Math.min((currentPage - 1) * rowsPerPage + 1, shown.length)}
+            {' - '}
+            {Math.min(currentPage * rowsPerPage, shown.length)}
+            {' of '}
+            {shown.length} enquiries
+          </span>
 
-    <div className="pagination-buttons">
-      <button
-        disabled={currentPage === 1}
-        onClick={() => setCurrentPage((prev) => prev - 1)}
-      >
-        Previous
-      </button>
+          <div className="pagination-buttons">
+            <button
+              disabled={currentPage === 1}
+              onClick={() => setCurrentPage((prev) => prev - 1)}
+            >
+              Previous
+            </button>
 
-      <span>
-        {currentPage} / {totalPages}
-      </span>
+            <span>
+              {currentPage} / {totalPages}
+            </span>
 
-      <button
-        disabled={currentPage === totalPages}
-        onClick={() => setCurrentPage((prev) => prev + 1)}
-      >
-        Next
-      </button>
-    </div>
-  </div>
-)}
+            <button
+              disabled={currentPage === totalPages}
+              onClick={() => setCurrentPage((prev) => prev + 1)}
+            >
+              Next
+            </button>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

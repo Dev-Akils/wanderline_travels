@@ -20,7 +20,7 @@ export default function EnquiryButton({ children, className = 'btn fill' }) {
     console.log("Dataaaaaaaaaaaaaaaaaaaa"+JSON.stringify(data))
     setBusy(true); setError('');
     try {
-      await api('/api/enquiries', { method: 'POST', body: data });
+      await api('/enquiries', { method: 'POST', body: data });
       setSent(data.name.split(' ')[0]);
     } catch (err) {
       setError(err.message || 'Could not send. Please try again.');
